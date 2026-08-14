@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant Motors | Signature Wheel Pack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="regnant.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero hero-image-section">
+        <div class="container">
+          <p class="eyebrow">Signature Wheel Pack</p>
+          <h1>Performance wheels with a sculpted edge.</h1>
+          <p class="hero-copy">Browse our signature alloy and forged wheel collections tailored for a sharper stance.</p>
+        </div>
+      </section>
+      <section class="page-content">
+        <div class="container product-grid">
+          <article class="product-card page-card" data-name="Forged Aero Wheel" data-price="410">
+            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80" alt="Forged aero wheel" loading="lazy" />
+            <h3>Forged Aero Wheel</h3>
+            <p>Lightweight luxury finish</p>
+            <span>￥410</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Diamond Split Rim" data-price="455">
+            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80" alt="Diamond split rim" loading="lazy" />
+            <h3>Diamond Split Rim</h3>
+            <p>High-end stance upgrade</p>
+            <span>￥455</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Carbon-Trim Wheel Set" data-price="490">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Carbon-trim wheel set" loading="lazy" />
+            <h3>Carbon-Trim Wheel Set</h3>
+            <p>Performance-inspired detail</p>
+            <span>￥490</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Monoblock Rim Pack" data-price="520">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80" alt="Monoblock rim pack" loading="lazy" />
+            <h3>Monoblock Rim Pack</h3>
+            <p>Track-inspired presence</p>
+            <span>￥520</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Brushed Finish Caps" data-price="430">
+            <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80" alt="Brushed finish wheel caps" loading="lazy" />
+            <h3>Brushed Finish Caps</h3>
+            <p>Signature premium detail</p>
+            <span>￥430</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="cart-summary" id="cart-summary" aria-live="polite">
+        <div class="container">
+          <h3>Cart Summary</h3>
+          <ul id="cart-items"></ul>
+          <p class="cart-total">Total: <span id="cart-total">￥0</span></p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><h3>Drive Your Dreams Forward</h3><p>123-456-7890</p><p>hello@regnantmotors.com</p><p>100 Market Street, San Francisco, CA</p></div>
+        <div><h4>Visit</h4><ul><li><a href="products.html">Inventory</a></li><li><a href="services.html">Services</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="contact.html">Book a visit</a></li><li><a href="about.html">Our story</a></li></ul></div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+  </body>
+</html>

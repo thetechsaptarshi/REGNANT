@@ -1,0 +1,15 @@
+[
+  {
+    "orderNumber": "ORD-1001",
+    "customerName": "Ava Chen",
+    "email": "ava@example.com",
+    "phone": "555-1001",
+    "address": "100 Market Street, San Francisco, CA",
+    "channel": "ONLINE_PORTAL",
+    "items": [
+      {"name": "Wax & Care", "quantity": 2, "price": 50.0},
+      {"name": "Luxury Sedan", "quantity": 1, "price": 780.0}
+    ],
+    "timestamp": "2026-07-16T10:00:00"
+  }
+]

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant Motors | Leather Interior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="regnant.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero hero-image-section">
+        <div class="container">
+          <p class="eyebrow">Leather Interior</p>
+          <h1>Crafted comfort with a tailored finish.</h1>
+          <p class="hero-copy">Experience our handcrafted upholstery, stitching, and ambient interior upgrades.</p>
+        </div>
+      </section>
+      <section class="page-content">
+        <div class="container product-grid">
+          <article class="product-card page-card" data-name="Executive Seat Trim" data-price="320">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Executive leather seat trim" loading="lazy" />
+            <h3>Executive Seat Trim</h3>
+            <p>Premium comfort finish</p>
+            <span>￥320</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Ambient Lighting Kit" data-price="180">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80" alt="Ambient lighting kit inside luxury cabin" loading="lazy" />
+            <h3>Ambient Lighting Kit</h3>
+            <p>Luxury cabin glow</p>
+            <span>￥180</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Leather Steering Wrap" data-price="140">
+            <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=80" alt="Leather steering wrap" loading="lazy" />
+            <h3>Leather Steering Wrap</h3>
+            <p>Enhanced tactile feel</p>
+            <span>￥140</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Premium Headliner Pack" data-price="260">
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80" alt="Premium headliner interior upgrade" loading="lazy" />
+            <h3>Premium Headliner Pack</h3>
+            <p>Elegant roofline finish</p>
+            <span>￥260</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Custom Floor Mats" data-price="150">
+            <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80" alt="Custom luxury floor mats" loading="lazy" />
+            <h3>Custom Floor Mats</h3>
+            <p>Tailored cabin comfort</p>
+            <span>￥150</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="cart-summary" id="cart-summary" aria-live="polite">
+        <div class="container">
+          <h3>Cart Summary</h3>
+          <ul id="cart-items"></ul>
+          <p class="cart-total">Total: <span id="cart-total">￥0</span></p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><h3>Drive Your Dreams Forward</h3><p>123-456-7890</p><p>hello@regnantmotors.com</p><p>100 Market Street, San Francisco, CA</p></div>
+        <div><h4>Visit</h4><ul><li><a href="products.html">Inventory</a></li><li><a href="services.html">Services</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="contact.html">Book a visit</a></li><li><a href="about.html">Our story</a></li></ul></div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+  </body>
+</html>

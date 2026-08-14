@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant Motors | Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="regnant.css" />
+  </head>
+  <body>
+<header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero hero-image-section">
+        <div class="container">
+          <p class="eyebrow">Contact us</p>
+          <h1>Plan your private visit.</h1>
+          <p class="hero-copy">Tell us what you would like to experience and our team will arrange a tailored appointment.</p>
+        </div>
+      </section>
+
+      <section class="page-content">
+        <div class="container contact-grid">
+          <form class="page-card contact-form">
+            <label>
+              Name
+              <input type="text" placeholder="Your name" />
+            </label>
+            <label>
+              Email
+              <input type="email" placeholder="you@example.com" />
+            </label>
+            <label>
+              Message
+              <textarea rows="5" placeholder="Tell us about your visit"></textarea>
+            </label>
+            <button type="submit">Send inquiry</button>
+          </form>
+          <div class="page-card info-card">
+            <h3><i class="fa-solid fa-clock"></i> Studio hours</h3>
+            <p>Mon–Sat: 10:00 AM – 8:00 PM</p>
+            <p>Sunday: 11:00 AM – 6:00 PM</p>
+            <p><i class="fa-solid fa-location-dot"></i> 100 Market Street, San Francisco, CA</p>
+            <p><i class="fa-solid fa-envelope"></i> hello@regnantmotors.com</p>
+          </div>
+        </div>
+      </section>
+    </section>
+        <section class="cart-overlay" id="cart-drawer" aria-hidden="true">
+      <div class="cart-overlay__backdrop" id="cart-backdrop"></div>
+      <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Regnant cart">
+        <div class="cart-drawer__header">
+          <div>
+            <p class="eyebrow cart-eyebrow">Regnant Motors</p>
+            <h3>Your curated selection</h3>
+          </div>
+          <button class="cart-close" id="cart-close" type="button">Close</button>
+        </div>
+        <div class="cart-drawer__body">
+          <ul class="cart-drawer__list" id="cart-drawer-list"></ul>
+        </div>
+        <div class="cart-drawer__footer">
+          <div class="cart-drawer__summary">
+            <span>Estimated total</span>
+            <strong id="cart-drawer-total">Rs.0.00</strong>
+          </div>
+          <button class="primary-btn cart-submit" id="cart-submit" type="button">Book Now</button>
+        </div>
+      </aside>
+    </section>
+      <section class="cart-summary" id="cart-summary" aria-live="polite">
+        <div class="container">
+          <h3>Cart Summary</h3>
+          <ul id="cart-items"></ul>
+          <p class="cart-total">Total: <span id="cart-total">Rs. 0</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Drive Your Dreams Forward</h3>
+          <p>123-456-7890</p>
+          <p>hello@regnantmotors.com</p>
+          <p>100 Market Street, San Francisco, CA</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Refunds</a></li>
+            <li><a href="#">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="products.html">Inventory</a></li>
+            <li><a href="services.html">Services</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script>
+        cartupd.html
+    </script>
+  </body>
+</html>

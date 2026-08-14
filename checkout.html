@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant | Secure Global Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="regnant.css" />
+    <link rel="stylesheet" href="checkout.css" />
+  </head>
+  <body>
+<header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero page-hero">
+        <div class="container hero-content">
+          <p class="eyebrow">Global e-commerce security</p>
+          <h1>End-to-end encrypted checkout</h1>
+          <p class="hero-copy">A production-ready international checkout flow with country-aware sign-in validation, encrypted payloads, and secure pricing logic.</p>
+        </div>
+      </section>
+
+      <section class="page-content">
+        <div class="container checkout-layout">
+          <form id="checkout-form" class="checkout-form">
+            <div class="step-card">
+              <h2>1. Global sign-in</h2>
+              <div class="field-grid">
+                <label>
+                  Country
+                  <select id="country-code" name="countryCode" required></select>
+                </label>
+                <label>
+                  Email ID
+                  <input type="email" id="email-id" name="email" placeholder="alex@regnant.com" required />
+                </label>
+                <label>
+                  Mobile Number
+                  <input type="tel" id="mobile-number" name="rawPhoneNumber" placeholder="+91 9876543210" required />
+                </label>
+              </div>
+              <p class="hint-text" id="country-hint">Use Indian mobile format: +91 and 10 digits.</p>
+            </div>
+
+            <div class="step-card">
+              <h2>2. Delivery coordinates</h2>
+              <div class="field-grid">
+                <label>
+                  Full Name
+                  <input type="text" id="full-name" name="fullName" placeholder="Alex Carter" required />
+                </label>
+                <label>
+                  Address
+                  <input type="text" id="address" name="address" placeholder="B-9, Prime Tower" required />
+                </label>
+                <label>
+                  Postal Code / PIN
+                  <input type="text" id="postal-code" name="postalCode" placeholder="560001" required />
+                </label>
+                <label>
+                  City
+                  <input type="text" id="city" name="city" placeholder="Bengaluru" required />
+                </label>
+                <label>
+                  Country
+                  <input type="text" id="delivery-country" name="deliveryCountry" value="India" required />
+                </label>
+                <label>
+                  Phone Number
+                  <input type="tel" id="delivery-phone" name="deliveryPhone" placeholder="+91 9876543210" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h2>3. Premium upgrades</h2>
+              <div class="option-list">
+                <label class="toggle-row">
+                  <input type="checkbox" id="gift-wrap" name="giftWrap" />
+                  <span>Add Premium Gift Wrapping</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="security-pin" name="securityPin" />
+                  <span>Require Private Delivery Security Check Pin</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h2>4. Payment methods</h2>
+              <div class="payment-methods" role="tablist" aria-label="Payment options">
+                <button type="button" class="payment-option active" data-method="cod">Cash on Delivery</button>
+                <button type="button" class="payment-option" data-method="upi">UPI</button>
+                <button type="button" class="payment-option" data-method="card">Card</button>
+                <button type="button" class="payment-option" data-method="netbanking">Net Banking</button>
+              </div>
+
+              <div class="payment-panel active" id="panel-cod">
+                <p class="payment-alert">A dynamic safety verification code will be sent to your mobile before delivery proceeds.</p>
+              </div>
+              <div class="payment-panel" id="panel-upi">
+                <label>
+                  UPI VPA
+                  <input type="text" id="upi-vpa" name="upiVpa" placeholder="yourname@upi" />
+                </label>
+              </div>
+              <div class="payment-panel" id="panel-card">
+                <div class="field-grid">
+                  <label>
+                    Cardholder Name
+                    <input type="text" id="cardholder-name" name="cardholderName" placeholder="Alex Carter" />
+                  </label>
+                  <label>
+                    Card Number
+                    <input type="text" id="card-number" name="cardNumber" placeholder="4242 4242 4242 4242" />
+                  </label>
+                  <label>
+                    Expiry
+                    <input type="text" id="expiry" name="expiry" placeholder="MM/YY" />
+                  </label>
+                  <label>
+                    CVV
+                    <input type="password" id="cvv" name="cvv" placeholder="123" />
+                  </label>
+                </div>
+              </div>
+              <div class="payment-panel" id="panel-netbanking">
+                <div class="gateway-links">
+                  <a class="gateway-link" href="https://onlinesbi.sbi" target="_blank" rel="noreferrer">SBI Bank Gateway</a>
+                  <a class="gateway-link" href="https://hdfcbank.com" target="_blank" rel="noreferrer">HDFC Bank Gateway</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h2>5. Secure submission</h2>
+              <button type="submit" class="primary-btn">Place Secure Order</button>
+              <p id="form-status" class="status-text" aria-live="polite"></p>
+              <pre id="ciphertext-preview" class="ciphertext-box"></pre>
+            </div>
+          </form>
+
+          <aside class="summary-card">
+            <h2>Order summary</h2>
+            <ul id="summary-items" class="summary-list"></ul>
+            <div class="summary-row"><span>Base total</span><strong id="base-total">₹0.00</strong></div>
+            <div class="summary-row"><span>CGST / Tax</span><strong id="tax-total">₹0.00</strong></div>
+            <div class="summary-row"><span>SGST / VAT</span><strong id="state-tax-total">₹0.00</strong></div>
+            <div class="summary-row"><span>Gift wrap</span><strong id="gift-wrap-total">₹0.00</strong></div>
+            <div class="summary-row final"><span>Final payable</span><strong id="final-total">₹0.00</strong></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="billing_system/server_tax_engine.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>

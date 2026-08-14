@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant Motors | Performance Upgrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="regnant.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero hero-image-section">
+        <div class="container">
+          <p class="eyebrow">Performance Upgrade</p>
+          <h1>Precision-tuned upgrades for elevated dynamics.</h1>
+          <p class="hero-copy">Explore our aerodynamics, suspension, and power-enhancement packages.</p>
+        </div>
+      </section>
+      <section class="page-content">
+        <div class="container product-grid">
+          <article class="product-card page-card" data-name="Turbo Boost Kit" data-price="180">
+            <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&fit=crop&w=900&q=80" alt="Turbo boost performance package" loading="lazy" />
+            <h3>Turbo Boost Kit</h3>
+            <p>Sharper acceleration</p>
+            <span>￥180</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Sport Suspension" data-price="220">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Sport suspension enhancement" loading="lazy" />
+            <h3>Sport Suspension</h3>
+            <p>Track-ready handling</p>
+            <span>￥220</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Aero Diffuser" data-price="160">
+            <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=900&q=80" alt="Aero diffuser upgrade" loading="lazy" />
+            <h3>Aero Diffuser</h3>
+            <p>Improved stability</p>
+            <span>￥160</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Carbon Intake Pack" data-price="240">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Carbon intake performance upgrade" loading="lazy" />
+            <h3>Carbon Intake Pack</h3>
+            <p>Sharper airflow response</p>
+            <span>￥240</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card page-card" data-name="Brake Caliper Upgrade" data-price="200">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Brake caliper enhancement" loading="lazy" />
+            <h3>Brake Caliper Upgrade</h3>
+            <p>High-performance stopping</p>
+            <span>￥200</span>
+            <div class="product-actions">
+              <button class="action-btn action-buy">Buy Now</button>
+              <button class="action-btn action-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="cart-summary" id="cart-summary" aria-live="polite">
+        <div class="container">
+          <h3>Cart Summary</h3>
+          <ul id="cart-items"></ul>
+          <p class="cart-total">Total: <span id="cart-total">￥0</span></p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><h3>Drive Your Dreams Forward</h3><p>123-456-7890</p><p>hello@regnantmotors.com</p><p>100 Market Street, San Francisco, CA</p></div>
+        <div><h4>Visit</h4><ul><li><a href="products.html">Inventory</a></li><li><a href="services.html">Services</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="contact.html">Book a visit</a></li><li><a href="about.html">Our story</a></li></ul></div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regnant Motors | Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="regnant.css" />
+  </head>
+  <body>
+<header class="topbar">
+      <div class="container nav-shell">
+        <a class="brand" href="#">REGNANT</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Inventory</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="checkout.html">Secure Checkout</a>
+          <a href="#" class="cart" aria-label="Cart">🛒</a>
+        </nav>
+        <button class="cart-pill" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-live="polite">
+          <span>Cart</span>
+          <strong id="cart-count">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero hero-image-section">
+        <div class="container">
+          <p class="eyebrow">Signature collection</p>
+          <h1>Modern luxury, thoughtfully curated.</h1>
+          <p class="hero-copy">Browse refined vehicles and premium accessories designed with elegance and performance in mind.</p>
+        </div>
+      </section>
+
+      <section class="page-content">
+        <div class="container product-grid">
+          <a class="product-card page-card product-link" href="wax-care.html">
+            <img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=900&q=80" alt="Luxury car detailing and protection products" loading="lazy" />
+            <h3>Wax & Care</h3>
+            <p>Fine finish essentials</p>
+            <span>50</span>
+            <span class="text-link">View collection</span>
+          </a>
+          <a class="product-card page-card product-link" href="performance-upgrade.html">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="High-performance sports car upgrade showcase" loading="lazy" />
+            <h3>Performance Upgrade</h3>
+            <p>Precision tuning package</p>
+            <span>180</span>
+            <span class="text-link">View collection</span>
+          </a>
+          <a class="product-card page-card product-link" href="leather-interior.html">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Luxury leather interior styling" loading="lazy" />
+            <h3>Leather Interior Set</h3>
+            <p>Tailored comfort styling</p>
+            <span>320</span>
+            <span class="text-link">View collection</span>
+          </a>
+          <a class="product-card page-card product-link" href="luxury-sedan.html">
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80" alt="Executive luxury sedan collection" loading="lazy" />
+            <h3>Luxury Sedan</h3>
+            <p>Executive comfort design</p>
+            <span>780</span>
+            <span class="text-link">View collection</span>
+          </a>
+          <a class="product-card page-card product-link" href="grand-suv.html">
+            <img src="https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=900&q=80" alt="Grand SUV collection with commanding presence" loading="lazy" />
+            <h3>Grand SUV</h3>
+            <p>Dynamic presence on every road</p>
+            <span>900</span>
+            <span class="text-link">View collection</span>
+          </a>
+          <a class="product-card page-card product-link" href="signature-wheel-pack.html">
+            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80" alt="Signature wheel pack showcase" loading="lazy" />
+            <h3>Signature Wheel Pack</h3>
+            <p>Crafted performance finish</p>
+            <span>410</span>
+            <span class="text-link">View collection</span>
+          </a>
+        </div>
+      </section>
+      </section>
+        <section class="cart-overlay" id="cart-drawer" aria-hidden="true">
+      <div class="cart-overlay__backdrop" id="cart-backdrop"></div>
+      <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Regnant cart">
+        <div class="cart-drawer__header">
+          <div>
+            <p class="eyebrow cart-eyebrow">Regnant Motors</p>
+            <h3>Your curated selection</h3>
+          </div>
+          <button class="cart-close" id="cart-close" type="button">Close</button>
+        </div>
+        <div class="cart-drawer__body">
+          <ul class="cart-drawer__list" id="cart-drawer-list"></ul>
+        </div>
+        <div class="cart-drawer__footer">
+          <div class="cart-drawer__summary">
+            <span>Estimated total</span>
+            <strong id="cart-drawer-total">Rs.0.00</strong>
+          </div>
+          <button class="primary-btn cart-submit" id="cart-submit" type="button">Book Now</button>
+        </div>
+      </aside>
+    </section>
+      <section class="cart-summary" id="cart-summary" aria-live="polite">
+        <div class="container">
+          <h3>Cart Summary</h3>
+          <ul id="cart-items"></ul>
+          <p class="cart-total">Total: <span id="cart-total">Rs. 0</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Drive Your Dreams Forward</h3>
+          <p>123-456-7890</p>
+          <p>hello@regnantmotors.com</p>
+          <p>100 Market Street, San Francisco, CA</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Refunds</a></li>
+            <li><a href="#">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="products.html">Inventory</a></li>
+            <li><a href="services.html">Services</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="cart.js"></script>
+    <script>
+        cartupd.html
+    </script>
+  </body>
+</html>
