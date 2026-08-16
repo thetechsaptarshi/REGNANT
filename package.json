@@ -1,0 +1,13 @@
+{
+  "name": "regnant-motors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Regnant Motors digital showroom and concierge platform.",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=24.0.0" }
+}
