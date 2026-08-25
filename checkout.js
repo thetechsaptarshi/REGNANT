@@ -256,9 +256,9 @@ function getCurrentCountryProfile() {
 const filledCart = (() => {
   try {
     const savedCart = JSON.parse(localStorage.getItem('regnant-cart') || '[]');
-    if (savedCart.length) return savedCart;
+    if (Array.isArray(savedCart) && savedCart.length) return savedCart;
   } catch (error) {
-    void error;
+    console.warn('Could not read cart from this browser.', error);
   }
   return [
     { name: 'Signature Shine Wax', price: 50, quantity: 1 },
@@ -391,25 +391,36 @@ async function submitCheckout(event) {
     pricing: window.calculateSecurePricing(filledCart, country, document.getElementById('gift-wrap').checked)
   };
 
-  const ciphertext = await encryptPayload(payload);
-  const orderId = `REG-${Date.now()}`;
-  const preview = {
-    orderId,
-    country,
-    ciphertext,
-    paymentMethod: payload.payment.method,
-    finalPayable: payload.pricing.finalTotal
-  };
+  try {
+    const ciphertext = await encryptPayload(payload);
+    const orderId = `REG-${Date.now()}`;
+    const preview = {
+      orderId,
+      country,
+      ciphertext,
+      paymentMethod: payload.payment.method,
+      finalPayable: payload.pricing.finalTotal
+    };
 
-  document.getElementById('ciphertext-preview').textContent = JSON.stringify(preview, null, 2);
-  status.textContent = `Secure checkout package prepared for order ${orderId}. The encrypted payload is ready for server-side decryption.`;
+    document.getElementById('ciphertext-preview').textContent = JSON.stringify(preview, null, 2);
+    status.textContent = `Secure checkout package prepared for order ${orderId}. The encrypted payload is ready for server-side decryption.`;
+  } catch (error) {
+    console.error('Could not prepare secure checkout package', error);
+    status.textContent = 'Secure checkout could not be prepared. Please try again.';
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   populateCountrySelect();
   updateCountryFormatting();
   renderSummary();
-  await createEncryptionKeyPair();
+  try {
+    await createEncryptionKeyPair();
+  } catch (error) {
+    console.error('Could not initialize secure checkout', error);
+    const status = document.getElementById('form-status');
+    if (status) status.textContent = 'Secure checkout is unavailable. Please try again.';
+  }
 
   document.getElementById('country-code').addEventListener('change', updateCountryFormatting);
   document.getElementById('mobile-number').addEventListener('input', updateCountryFormatting);

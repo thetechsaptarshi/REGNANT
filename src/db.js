@@ -4,9 +4,11 @@ const path = require('node:path');
 const { hashPassword } = require('./auth');
 
 function openDatabase(file) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
-  db.exec(`
+  let db;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    db = new DatabaseSync(file);
+    db.exec(`
     PRAGMA foreign_keys = ON;
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
@@ -28,6 +30,9 @@ function openDatabase(file) {
     CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, excerpt TEXT NOT NULL, body TEXT NOT NULL, published_at TEXT, author_id INTEGER REFERENCES users(id));
     CREATE TABLE IF NOT EXISTS activity_log (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id), action TEXT NOT NULL, target TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   `);
+  } catch (error) {
+    throw new Error(`Could not open the database at ${file}: ${error.message}`, { cause: error });
+  }
   seed(db);
   return db;
 }
