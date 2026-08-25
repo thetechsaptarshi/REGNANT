@@ -20,14 +20,9 @@ Copy-Item .env.example .env
 npm.cmd run dev
 ```
 
-Open `http://localhost:3000`. The development seed has an administrator for local verification only:
+Open `http://localhost:3000`. No administrator is created by default. For local role verification only, set unique `DEV_ADMIN_EMAIL` and `DEV_ADMIN_PASSWORD` values in `.env` before the database is created. These variables are ignored in production.
 
-```text
-admin@regnant.local
-ChangeMe!2026
-```
-
-Never use this account or password in production. In production no administrator is seeded: provision the first `SUPER_ADMIN` through a controlled database migration or deployment task.
+In production, provision the first `SUPER_ADMIN` through a controlled database migration or deployment task.
 
 ## Commands
 
@@ -46,14 +41,14 @@ All checkout values are recalculated from server-side product records; the brows
 ## Environments and deployment
 
 - **Development:** `.env` with `NODE_ENV=development`; local SQLite at `data/regnant.sqlite`.
-- **Staging:** isolated database, unique `SESSION_SECRET`, non-production email provider, and a staging `APP_ORIGIN`.
-- **Production:** `NODE_ENV=production`, HTTPS termination, a long random `SESSION_SECRET`, managed database backups, real SMTP, application log collection, and uptime/error monitoring.
+- **Staging:** isolated database, non-production email provider, and a staging `APP_ORIGIN`.
+- **Production:** `NODE_ENV=production`, HTTPS termination, managed database backups, real SMTP, application log collection, and uptime/error monitoring.
 
 Use the included GitHub Actions workflow to run checks and tests on every change. A deployment should run these checks, migrate/back up the database, deploy the application, then hit `/api/health` before traffic is shifted. Keep the prior application release and database backup for rollback.
 
 ## Operational notes
 
 - Secrets stay in environment variables and must never be committed.
-- The password-reset endpoint only returns its token in non-production as a local-development convenience. Connect an SMTP provider before production.
+- Password-reset tokens are never returned by default. For isolated local testing only, set `EXPOSE_DEV_RESET_TOKEN=true` while `NODE_ENV=development`. Connect an SMTP provider before production.
 - Set the production domain in `public/sitemap.xml` and `APP_ORIGIN` before release.
 - The legacy `billing_system/` is retained as historical prototype material and is not used by the web request flow.

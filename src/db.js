@@ -33,8 +33,11 @@ function openDatabase(file) {
 }
 
 function seed(db) {
-  if (process.env.NODE_ENV !== 'production' && !db.prepare('SELECT id FROM users WHERE email = ?').get('admin@regnant.local')) {
-    db.prepare('INSERT INTO users(name,email,password_hash,role,verified_at) VALUES(?,?,?,?,?)').run('Regnant Administrator', 'admin@regnant.local', hashPassword('ChangeMe!2026'), 'SUPER_ADMIN', new Date().toISOString());
+  const email = process.env.DEV_ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.DEV_ADMIN_PASSWORD;
+  const validEmail = email?.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (process.env.NODE_ENV !== 'production' && validEmail && password?.length >= 10 && password.length <= 128 && !db.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
+    db.prepare('INSERT INTO users(name,email,password_hash,role,verified_at) VALUES(?,?,?,?,?)').run('Regnant Administrator', email, hashPassword(password), 'SUPER_ADMIN', new Date().toISOString());
   }
   if (db.prepare('SELECT COUNT(*) AS count FROM products').get().count) return;
   const insert = db.prepare('INSERT INTO products(slug,name,category,price,description,specs,featured) VALUES(?,?,?,?,?,?,?)');
