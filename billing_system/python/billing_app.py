@@ -24,6 +24,17 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_FILE = BASE_DIR / "data" / "orders.json"
 
 
+def append_order(order):
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    existing = []
+    if DATA_FILE.exists():
+        with DATA_FILE.open("r", encoding="utf-8") as handle:
+            existing = json.load(handle)
+    existing.append(order)
+    with DATA_FILE.open("w", encoding="utf-8") as handle:
+        json.dump(existing, handle, indent=2)
+
+
 class BillingWindow(QWidget):
     def __init__(self):
         super().__init__()
@@ -89,16 +100,7 @@ class BillingWindow(QWidget):
             "timestamp": datetime.now().isoformat(timespec="seconds"),
         }
 
-        DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-        existing = []
-        if DATA_FILE.exists():
-            with DATA_FILE.open("r", encoding="utf-8") as handle:
-                existing = json.load(handle)
-
-        existing.append(order)
-        with DATA_FILE.open("w", encoding="utf-8") as handle:
-            json.dump(existing, handle, indent=2)
-
+        append_order(order)
         self.persist_to_oracle(order)
         QMessageBox.information(self, "Order Saved", f"Order {order['orderNumber']} has been saved.")
         self.clear_form()
@@ -154,14 +156,7 @@ def run_demo():
         "items": [{"name": "Performance Upgrade", "quantity": 1, "price": 180.0}],
         "timestamp": datetime.now().isoformat(timespec="seconds"),
     }
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    existing = []
-    if DATA_FILE.exists():
-        with DATA_FILE.open("r", encoding="utf-8") as handle:
-            existing = json.load(handle)
-    existing.append(sample_order)
-    with DATA_FILE.open("w", encoding="utf-8") as handle:
-        json.dump(existing, handle, indent=2)
+    append_order(sample_order)
     print(f"Demo order saved to {DATA_FILE}")
 
 
