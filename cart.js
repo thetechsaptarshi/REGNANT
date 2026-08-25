@@ -3,14 +3,24 @@
 
   function getCart() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!Array.isArray(cart)) {
+        console.warn('Stored cart is not an array.');
+        return [];
+      }
+      return cart;
     } catch (error) {
+      console.warn('Could not read cart from this browser.', error);
       return [];
     }
   }
 
   function saveCart(cart) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch (error) {
+      console.warn('Could not save cart in this browser.', error);
+    }
   }
 
   function formatPrice(value) {
