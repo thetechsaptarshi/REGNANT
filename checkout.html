@@ -33,9 +33,9 @@
     <main>
       <section class="hero page-hero">
         <div class="container hero-content">
-          <p class="eyebrow">Global e-commerce security</p>
-          <h1>End-to-end encrypted checkout</h1>
-          <p class="hero-copy">A production-ready international checkout flow with country-aware sign-in validation, encrypted payloads, and secure pricing logic.</p>
+          <p class="eyebrow">Checkout request prototype</p>
+          <h1>Prepare a concierge order request</h1>
+          <p class="hero-copy">This local prototype validates delivery details and prepares a non-payment request preview. It does not process or transmit orders.</p>
         </div>
       </section>
 
@@ -106,56 +106,21 @@
             </div>
 
             <div class="step-card">
-              <h2>4. Payment methods</h2>
+              <h2>4. Payment preference</h2>
               <div class="payment-methods" role="tablist" aria-label="Payment options">
                 <button type="button" class="payment-option active" data-method="cod">Cash on Delivery</button>
-                <button type="button" class="payment-option" data-method="upi">UPI</button>
-                <button type="button" class="payment-option" data-method="card">Card</button>
-                <button type="button" class="payment-option" data-method="netbanking">Net Banking</button>
               </div>
 
               <div class="payment-panel active" id="panel-cod">
-                <p class="payment-alert">A dynamic safety verification code will be sent to your mobile before delivery proceeds.</p>
-              </div>
-              <div class="payment-panel" id="panel-upi">
-                <label>
-                  UPI VPA
-                  <input type="text" id="upi-vpa" name="upiVpa" placeholder="yourname@upi" />
-                </label>
-              </div>
-              <div class="payment-panel" id="panel-card">
-                <div class="field-grid">
-                  <label>
-                    Cardholder Name
-                    <input type="text" id="cardholder-name" name="cardholderName" placeholder="Alex Carter" />
-                  </label>
-                  <label>
-                    Card Number
-                    <input type="text" id="card-number" name="cardNumber" placeholder="4242 4242 4242 4242" />
-                  </label>
-                  <label>
-                    Expiry
-                    <input type="text" id="expiry" name="expiry" placeholder="MM/YY" />
-                  </label>
-                  <label>
-                    CVV
-                    <input type="password" id="cvv" name="cvv" placeholder="123" />
-                  </label>
-                </div>
-              </div>
-              <div class="payment-panel" id="panel-netbanking">
-                <div class="gateway-links">
-                  <a class="gateway-link" href="https://onlinesbi.sbi" target="_blank" rel="noreferrer">SBI Bank Gateway</a>
-                  <a class="gateway-link" href="https://hdfcbank.com" target="_blank" rel="noreferrer">HDFC Bank Gateway</a>
-                </div>
+                <p class="payment-alert">Online payment details are not collected by this prototype. Integrate a PCI-compliant hosted payment provider before enabling card, UPI, or bank payments.</p>
               </div>
             </div>
 
             <div class="step-card">
-              <h2>5. Secure submission</h2>
-              <button type="submit" class="primary-btn">Place Secure Order</button>
+              <h2>5. Request preview</h2>
+              <button type="submit" class="primary-btn">Prepare Request Preview</button>
               <p id="form-status" class="status-text" aria-live="polite"></p>
-              <pre id="ciphertext-preview" class="ciphertext-box"></pre>
+              <pre id="order-preview" class="ciphertext-box"></pre>
             </div>
           </form>
 

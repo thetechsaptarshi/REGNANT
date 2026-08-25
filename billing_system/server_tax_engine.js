@@ -11,7 +11,8 @@
   };
 
   function calculateSecurePricing(cartItems, countryCode, giftWrapFlag) {
-    const normalizedCountry = (countryCode || 'IN').toUpperCase();
+    const requestedCountry = String(countryCode || 'IN').toUpperCase();
+    const normalizedCountry = Object.hasOwn(regionalTaxRates, requestedCountry) ? requestedCountry : 'IN';
     const baseTotal = cartItems.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1), 0);
     const taxProfile = regionalTaxRates[normalizedCountry] || regionalTaxRates.IN;
     let cgst = 0;
@@ -39,7 +40,8 @@
       finalTotal,
       taxType: taxProfile.taxType || 'GST',
       productCatalog,
-      oracleTaxQuery: `SELECT rate_percentage FROM regional_tax_rates WHERE country_code = '${normalizedCountry}'`
+      oracleTaxQuery: 'SELECT rate_percentage FROM regional_tax_rates WHERE country_code = :countryCode',
+      oracleTaxParameters: { countryCode: normalizedCountry }
     };
   }
 

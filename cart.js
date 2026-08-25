@@ -1,9 +1,22 @@
 (function () {
   const STORAGE_KEY = 'regnant-cart';
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+  function normalizeItem(item) {
+    if (!item || typeof item !== 'object') return null;
+    const name = typeof item.name === 'string' ? item.name.trim().slice(0, 120) : '';
+    const category = typeof item.category === 'string' ? item.category.trim().slice(0, 120) : 'Luxury selection';
+    const price = Number(item.price);
+    const quantity = Math.max(1, Math.min(5, Number(item.quantity) || 1));
+    const candidateId = typeof item.id === 'string' ? item.id : '';
+    const id = /^[a-z0-9-]{1,120}$/.test(candidateId) ? candidateId : name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 120);
+    return name && id && Number.isFinite(price) && price >= 0 && price <= 1000000 ? { id, name, category, price, quantity } : null;
+  }
 
   function getCart() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(stored) ? stored.slice(0, 50).map(normalizeItem).filter(Boolean) : [];
     } catch (error) {
       return [];
     }
@@ -69,20 +82,20 @@
         const subtotal = Number(item.price || 0) * Number(item.quantity || 1);
         const isMin = Number(item.quantity || 1) <= 1;
         return `
-          <li class="cart-drawer__row" data-id="${item.id}">
+          <li class="cart-drawer__row" data-id="${escapeHtml(item.id)}">
             <div class="cart-drawer__thumb">✦</div>
             <div class="cart-drawer__details">
-              <div class="cart-drawer__title">${item.name}</div>
-              <div class="cart-drawer__meta">${item.category || 'Luxury selection'}</div>
+              <div class="cart-drawer__title">${escapeHtml(item.name)}</div>
+              <div class="cart-drawer__meta">${escapeHtml(item.category || 'Luxury selection')}</div>
               <div class="cart-drawer__price">${formatPrice(subtotal)}</div>
             </div>
             <div class="cart-drawer__actions">
               <div class="cart-stepper">
-                <button class="cart-stepper__button cart-stepper__button--minus ${isMin ? 'is-disabled' : ''}" type="button" data-action="decrease" data-id="${item.id}">−</button>
-                <span class="cart-stepper__value">${item.quantity || 1}</span>
-                <button class="cart-stepper__button cart-stepper__button--plus" type="button" data-action="increase" data-id="${item.id}">+</button>
+                <button class="cart-stepper__button cart-stepper__button--minus ${isMin ? 'is-disabled' : ''}" type="button" data-action="decrease" data-id="${escapeHtml(item.id)}">−</button>
+                <span class="cart-stepper__value">${Number(item.quantity || 1)}</span>
+                <button class="cart-stepper__button cart-stepper__button--plus" type="button" data-action="increase" data-id="${escapeHtml(item.id)}">+</button>
               </div>
-              <button class="cart-remove" type="button" data-action="remove" data-id="${item.id}">Remove</button>
+              <button class="cart-remove" type="button" data-action="remove" data-id="${escapeHtml(item.id)}">Remove</button>
             </div>
           </li>`;
       }).join('');

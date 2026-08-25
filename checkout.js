@@ -244,8 +244,13 @@ const countryProfiles = Object.fromEntries(countryCatalog.map((country) => [coun
 function populateCountrySelect() {
   const countrySelect = document.getElementById('country-code');
   if (!countrySelect) return;
-  countrySelect.innerHTML = countryCatalog.map((country) => `<option value="${country.code}" ${country.code === 'IN' ? 'selected' : ''}>${country.name} (${country.dialCode})</option>`).join('');
-  if (!countrySelect.value) countrySelect.value = 'IN';
+  countrySelect.replaceChildren(...countryCatalog.map((country) => {
+    const option = document.createElement('option');
+    option.value = country.code;
+    option.textContent = `${country.name} (${country.dialCode})`;
+    option.selected = country.code === 'IN';
+    return option;
+  }));
 }
 
 function getCurrentCountryProfile() {
@@ -256,7 +261,14 @@ function getCurrentCountryProfile() {
 const filledCart = (() => {
   try {
     const savedCart = JSON.parse(localStorage.getItem('regnant-cart') || '[]');
-    if (savedCart.length) return savedCart;
+    if (Array.isArray(savedCart)) {
+      const normalized = savedCart.slice(0, 50).map((item) => ({
+        name: typeof item.name === 'string' ? item.name.trim().slice(0, 120) : '',
+        price: Number(item.price),
+        quantity: Math.max(1, Math.min(5, Number(item.quantity) || 1))
+      })).filter((item) => item.name && Number.isFinite(item.price) && item.price >= 0 && item.price <= 1000000);
+      if (normalized.length) return normalized;
+    }
   } catch (error) {
     void error;
   }
@@ -265,8 +277,6 @@ const filledCart = (() => {
     { name: 'Luxury Sedan Package', price: 780, quantity: 1 }
   ];
 })();
-
-let keyPair = null;
 
 function formatCurrency(value) {
   return `₹${Number(value).toFixed(2)}`;
@@ -306,7 +316,11 @@ function renderSummary() {
   const giftWrap = document.getElementById('gift-wrap').checked;
   const pricing = window.calculateSecurePricing(filledCart, document.getElementById('country-code').value, giftWrap);
   const summaryItems = document.getElementById('summary-items');
-  summaryItems.innerHTML = filledCart.map((item) => `<li>${item.name} × ${item.quantity} — ${formatCurrency(item.price * item.quantity)}</li>`).join('');
+  summaryItems.replaceChildren(...filledCart.map((item) => {
+    const row = document.createElement('li');
+    row.textContent = `${item.name} × ${item.quantity} — ${formatCurrency(item.price * item.quantity)}`;
+    return row;
+  }));
   document.getElementById('base-total').textContent = formatCurrency(pricing.baseTotal);
   document.getElementById('tax-total').textContent = formatCurrency(pricing.cgst || pricing.taxAmount || 0);
   document.getElementById('state-tax-total').textContent = formatCurrency(pricing.sgst || pricing.stateTax || 0);
@@ -314,43 +328,7 @@ function renderSummary() {
   document.getElementById('final-total').textContent = formatCurrency(pricing.finalTotal);
 }
 
-async function createEncryptionKeyPair() {
-  if (keyPair) return keyPair;
-  keyPair = await window.crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']);
-  return keyPair;
-}
-
-function encodeBase64(buffer) {
-  const bytes = new Uint8Array(buffer);
-  let binary = '';
-  bytes.forEach((byte) => {
-    binary += String.fromCharCode(byte);
-  });
-  return btoa(binary);
-}
-
-function decodeBase64(encoded) {
-  const binary = atob(encoded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-async function encryptPayload(payload) {
-  const pair = await createEncryptionKeyPair();
-  const encoded = new TextEncoder().encode(JSON.stringify(payload));
-  const encryptedBuffer = await window.crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pair.publicKey, encoded);
-  return encodeBase64(encryptedBuffer);
-}
-
-function switchPaymentPanel(method) {
-  document.querySelectorAll('.payment-option').forEach((button) => button.classList.toggle('active', button.dataset.method === method));
-  document.querySelectorAll('.payment-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${method}`));
-}
-
-async function submitCheckout(event) {
+function submitCheckout(event) {
   event.preventDefault();
   const status = document.getElementById('form-status');
   const validation = validateForm();
@@ -361,64 +339,30 @@ async function submitCheckout(event) {
     return;
   }
 
-  const payload = {
-    signIn: {
-      email: document.getElementById('email-id').value.trim(),
-      rawPhoneNumber: document.getElementById('mobile-number').value.trim(),
-      countryCode: country
-    },
-    delivery: {
-      fullName: document.getElementById('full-name').value.trim(),
-      address: document.getElementById('address').value.trim(),
-      postalCode: document.getElementById('postal-code').value.trim(),
-      city: document.getElementById('city').value.trim(),
-      deliveryCountry: document.getElementById('delivery-country').value.trim(),
-      deliveryPhone: document.getElementById('delivery-phone').value.trim()
-    },
-    preferences: {
-      giftWrap: document.getElementById('gift-wrap').checked,
-      securityPin: document.getElementById('security-pin').checked
-    },
-    payment: {
-      method: document.querySelector('.payment-option.active')?.dataset.method || 'cod',
-      upiVpa: document.getElementById('upi-vpa').value.trim(),
-      cardholderName: document.getElementById('cardholder-name').value.trim(),
-      cardNumber: document.getElementById('card-number').value.trim(),
-      expiry: document.getElementById('expiry').value.trim(),
-      cvv: document.getElementById('cvv').value.trim()
-    },
-    cart: filledCart,
-    pricing: window.calculateSecurePricing(filledCart, country, document.getElementById('gift-wrap').checked)
-  };
-
-  const ciphertext = await encryptPayload(payload);
   const orderId = `REG-${Date.now()}`;
+  const pricing = window.calculateSecurePricing(filledCart, country, document.getElementById('gift-wrap').checked);
   const preview = {
     orderId,
     country,
-    ciphertext,
-    paymentMethod: payload.payment.method,
-    finalPayable: payload.pricing.finalTotal
+    itemCount: filledCart.reduce((total, item) => total + item.quantity, 0),
+    paymentMethod: 'cod',
+    finalPayable: pricing.finalTotal
   };
 
-  document.getElementById('ciphertext-preview').textContent = JSON.stringify(preview, null, 2);
-  status.textContent = `Secure checkout package prepared for order ${orderId}. The encrypted payload is ready for server-side decryption.`;
+  document.getElementById('order-preview').textContent = JSON.stringify(preview, null, 2);
+  status.textContent = `Local preview prepared for ${orderId}. No order, personal information, or payment data was transmitted.`;
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
   populateCountrySelect();
   updateCountryFormatting();
   renderSummary();
-  await createEncryptionKeyPair();
 
   document.getElementById('country-code').addEventListener('change', updateCountryFormatting);
   document.getElementById('mobile-number').addEventListener('input', updateCountryFormatting);
   document.getElementById('gift-wrap').addEventListener('change', renderSummary);
   document.getElementById('security-pin').addEventListener('change', renderSummary);
   document.getElementById('country-code').addEventListener('change', renderSummary);
-  document.querySelectorAll('.payment-option').forEach((button) => {
-    button.addEventListener('click', () => switchPaymentPanel(button.dataset.method));
-  });
   document.getElementById('checkout-form').addEventListener('submit', submitCheckout);
   document.getElementById('checkout-form').addEventListener('input', renderSummary);
 });
